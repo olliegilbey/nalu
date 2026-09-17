@@ -72,7 +72,7 @@ PostHog project still shows up.
 | `device` | `bot` = automated. Anything else = a real browser.                                                                                                       |
 | `topic`  | `-` means they never started a course — landed and left.                                                                                                 |
 | `got`    | `scoping` = started but never finished. `active` = got through baseline.                                                                                 |
-| `from`   | The referring domain. `direct` = typed/pasted, no referrer.                                                                                              |
+| `from`   | `cv/<token>` = a click on a tagged link in the CV PDF (see below). Otherwise the referring domain; `direct` = no referrer.                               |
 | `lang`   | The browser's Accept-Language, e.g. `da-DK,da;q=0.9`. It survives a VPN, so check it against a datacenter `org`'s geo. `-` = header absent.              |
 
 **A course row is proof of a human.** `course.clarify` only fires from a real React
@@ -99,6 +99,26 @@ PostHog project still shows up.
   `project:read`, so it cannot enumerate projects. Use `@current`.
 - **POSTing from Python.** `urllib` SSL-fails against this endpoint on macOS. The
   script uses `fetch`; if reaching for a shell one-liner, use `curl`.
+
+## Resolving a `cv/<token>` hit
+
+`~/jarvis/scripts/resume/build-resume.mjs` tags every owned-domain link in a
+generated CV with `?utm_source=cv&utm_content=<token>`, where `<token>` is the
+first 7 hex chars of `sha256(<application folder name>)`. Tagging is the only way
+to see a PDF click at all: resume readers send no `Referer`, so an untagged click
+arrives as `direct` — indistinguishable from a typed URL.
+
+To map a token back to the application it shipped with, rehash the folder names
+(there is no log to keep in sync):
+
+```bash
+cd ~/jarvis && for d in archives/applications/*/; do
+  printf '%s %s\n' "$(printf '%s' "$(basename "$d")" | shasum -a 256 | cut -c1-7)" "$(basename "$d")"
+done | grep <token>
+```
+
+Full mechanics live in `~/jarvis/scripts/resume/resume-format.md` under
+LINK ATTRIBUTION — that is the canonical copy; keep this section a pointer.
 
 ## Caveats on geo and ASN
 

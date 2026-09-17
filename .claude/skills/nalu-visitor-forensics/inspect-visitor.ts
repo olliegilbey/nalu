@@ -89,7 +89,8 @@ const where = ipArg
 
 const hogql = `SELECT timestamp, distinct_id, properties.app, properties.$pathname,
     properties.client_ip, properties.$geoip_city_name, properties.$geoip_country_name,
-    properties.$referrer, properties.$raw_user_agent, properties.accept_language
+    properties.$referrer, properties.$raw_user_agent, properties.accept_language,
+    properties.utm_source, properties.utm_content
   FROM events WHERE ${where} ORDER BY timestamp DESC LIMIT 200`;
 
 // `@current` resolves the project from the key itself — required, because the key's
@@ -118,6 +119,8 @@ type Event = {
   referrer: string | null;
   userAgent: string | null;
   acceptLanguage: string | null;
+  utmSource: string | null;
+  utmContent: string | null;
 };
 const payload = (await response.json()) as { results?: unknown[][] };
 const events: Event[] = (payload.results ?? []).map((r) => ({
@@ -131,6 +134,8 @@ const events: Event[] = (payload.results ?? []).map((r) => ({
   referrer: (r[7] as string) ?? null,
   userAgent: (r[8] as string) ?? null,
   acceptLanguage: (r[9] as string) ?? null,
+  utmSource: (r[10] as string) ?? null,
+  utmContent: (r[11] as string) ?? null,
 }));
 
 // --- enrichment ------------------------------------------------------------
@@ -211,6 +216,20 @@ const refDomain = (referrer: string | null): string => {
   }
 };
 
+/**
+ * Where the visit came from, preferring the UTM tag over the referrer.
+ *
+ * A tagged link is the ONLY signal for a click out of a PDF: resume readers
+ * (Acrobat, Chrome's viewer) send no `Referer`, so a CV click is otherwise
+ * indistinguishable from a typed URL and reads as `direct`. `utm_content`
+ * carries the per-application token minted by ~/jarvis/scripts/resume — hash
+ * the application folder names to map it back to one send.
+ */
+const origin = (event: Event): string => {
+  if (!event.utmSource) return refDomain(event.referrer);
+  return event.utmContent ? `${event.utmSource}/${event.utmContent}` : event.utmSource;
+};
+
 // --- DB join ---------------------------------------------------------------
 // distinct_id IS the anon Supabase user id (src/proxy.ts sets it), so it joins
 // straight to courses.user_id — that's what turns "someone visited" into "someone
@@ -251,7 +270,7 @@ if (events.length === 0) {
       where: [e.city, e.country].filter(Boolean).join(", ") || "-",
       ip: e.ip ?? "-",
       org: e.ip ? preview(lookupAsn(e.ip), 44) : "-",
-      from: refDomain(e.referrer),
+      from: origin(e),
       device: device(e.userAgent),
       lang: e.acceptLanguage ? preview(e.acceptLanguage, 20) : "-",
       topic: courseByUser.get(e.distinctId)?.topic ?? "-",
