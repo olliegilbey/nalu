@@ -24,7 +24,7 @@ export interface UpsertWaveRatingParams {
  *
  * The conflict target is the `wave_id` primary key, a column reference, so
  * Drizzle's `onConflictDoUpdate` takes it (the expression-target gotcha in
- * this folder's CLAUDE.md does not apply). `.returning()` on the builder maps
+ * this folder's AGENTS.md does not apply). `.returning()` on the builder maps
  * camelCase, unlike raw `RETURNING *`.
  */
 export async function upsertWaveRating(params: UpsertWaveRatingParams): Promise<WaveRating> {

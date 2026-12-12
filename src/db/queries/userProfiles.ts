@@ -51,7 +51,7 @@ export async function getUserCustomInstructions(userId: string): Promise<string 
  * The course owner's custom instructions, raw as stored, read through the
  * course row inside the caller's tx. Both Wave openers call it to snapshot the
  * preference onto the Wave they open. A plain select: it takes no lock, so the
- * close transactions' lock order holds (`src/db/queries/CLAUDE.md`).
+ * close transactions' lock order holds (`src/db/queries/AGENTS.md`).
  *
  * @throws {NotFoundError} when no course has this id.
  */

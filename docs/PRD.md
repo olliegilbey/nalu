@@ -228,7 +228,7 @@ The framework is a scaffold, not a cage.
 
 ## 5. Prompt Architecture
 
-Prompt text lives in `src/lib/prompts/`. `src/lib/prompts/CLAUDE.md` lists the exceptions.
+Prompt text lives in `src/lib/prompts/`. `src/lib/prompts/AGENTS.md` lists the exceptions.
 
 Prompts are pure template functions. They accept typed parameters, return strings, and contain zero business logic.
 
@@ -376,7 +376,7 @@ Before any user text enters a prompt:
 - **Motion**: Subtle. Wave animation on XP gain. Smooth transitions between states. No gratuitous animation.
 - **Wave motif**: XP bar is wave-shaped. Course progress visualised as ascending waves. A block of learning is called a "wave."
 
-**Palette**: Kanagawa (from kanagawa.nvim). `src/app/globals.css` holds the tokens; `src/components/CLAUDE.md` maps them to roles.
+**Palette**: Kanagawa (from kanagawa.nvim). `src/app/globals.css` holds the tokens; `src/components/AGENTS.md` maps them to roles.
 
 ### 9.2 Pages
 
@@ -410,7 +410,7 @@ Developers need fast paths to any course state: a seeded dev user, courses at di
 
 ## 10. Engineering Standards
 
-Engineering conventions live in `AGENTS.md` and the `src/**/CLAUDE.md` guides.
+Engineering conventions live in `AGENTS.md` and the `src/**/AGENTS.md` guides.
 
 ---
 

@@ -1,6 +1,6 @@
 Start a new feature implementation. Argument: feature description.
 
-1. Read the relevant CLAUDE.md files for the directories you'll touch.
+1. Read the relevant AGENTS.md files for the directories you'll touch.
 2. Create a TODO list for the feature (TaskCreate).
 3. For each step, explain intent before writing code.
 4. Follow architecture boundaries: logic in `src/lib/`, prompts in `src/lib/prompts/`, DB in `src/db/queries/`.
