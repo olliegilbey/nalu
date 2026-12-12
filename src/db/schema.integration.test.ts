@@ -131,7 +131,7 @@ describe("waves constraints", () => {
       const [first] = await db.insert(waves).values(waveBase(courseId, 1)).returning();
       if (!first) throw new Error("missing wave row");
       // Raw SQL UPDATE rather than drizzle's update().set() — house style for
-      // updates (see src/db/queries/CLAUDE.md). The actual DB write is identical.
+      // updates (see src/db/queries/AGENTS.md). The actual DB write is identical.
       // Must set closed_at alongside status='closed' to satisfy waves_closed_at_consistency.
       await db.execute(
         sql`UPDATE waves SET status = 'closed', closed_at = now() WHERE id = ${first.id}`,

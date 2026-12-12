@@ -75,7 +75,7 @@ export interface AppliedGrading {
  * difference, so the total always matches the rows.
  *
  * Callers lock the course row first (`lockCourseRowInTx`), before this locks
- * the assessment row. See the lock order in `src/db/queries/CLAUDE.md`.
+ * the assessment row. See the lock order in `src/db/queries/AGENTS.md`.
  */
 export async function applyAssessmentGrading(
   params: ApplyAssessmentGradingParams,

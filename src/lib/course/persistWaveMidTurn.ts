@@ -69,7 +69,7 @@ export async function persistWaveMidTurn(params: {
   const result = await db.transaction(async (tx) => {
     // Lock the course row first: grading below bumps `courses.total_xp`, and
     // a concurrent Wave close must queue here, not hold the Wave row we write
-    // last (lock order: `src/db/queries/CLAUDE.md`).
+    // last (lock order: `src/db/queries/AGENTS.md`).
     await lockCourseRowInTx(ctx.course.id, tx);
 
     // Find the assistant_response row the turn runner just persisted. We need

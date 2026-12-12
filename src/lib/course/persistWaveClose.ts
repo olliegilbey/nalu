@@ -58,7 +58,7 @@ export interface PersistWaveCloseResult {
  *   0. Lock the course row (`lockCourseRowInTx`) before any Wave or
  *      assessment row. A concurrent mid-turn save takes the same first lock,
  *      so the two queue instead of deadlocking (lock order:
- *      `src/db/queries/CLAUDE.md`).
+ *      `src/db/queries/AGENTS.md`).
  *   1. `closeWave(...)` — UPDATE goes through the SAME tx (closeWave accepts
  *      optional tx, mirroring openWave) so the close rolls back if a later
  *      step throws. Without the tx thread, the UPDATE would commit even when

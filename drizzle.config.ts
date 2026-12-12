@@ -6,7 +6,7 @@ import { defineConfig } from "drizzle-kit";
  * Schema TS files under src/db/schema/ are the source of truth; SQL is
  * generated into src/db/migrations/ and committed verbatim. Hand-edits to
  * generated migrations are forbidden by repo convention (see
- * src/db/CLAUDE.md). The one allowed bootstrap edit — prepending
+ * src/db/AGENTS.md). The one allowed bootstrap edit — prepending
  * `CREATE EXTENSION IF NOT EXISTS pgcrypto;` to 0000_init.sql — is
  * documented inline in that migration.
  *

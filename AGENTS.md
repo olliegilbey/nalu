@@ -17,7 +17,7 @@ Ordered by weight. When two collide, the earlier one wins.
 - **The Context is append-only.** The LLM is stateless. The Harness loads the Context from the DB and sends it as-is, so the prefix stays byte-stable and the prompt cache stays warm. Read `docs/ARCHITECTURE.md` before touching persistence or a prompt renderer.
 - **Each concern has one home.** Business logic lives in `src/lib/`; pure algorithms sit in `scoring/` and `spaced-repetition/`. Routers (`src/server/routers/`) are tRPC transport. Components and routers call into `src/lib/` and hold no logic. Prompts live in `src/lib/prompts/`. LLM calls go through `src/lib/llm/`; tool-loop turns run agents built in `src/lib/agents/`. DB access goes through `src/db/queries/`. Tunables live in `src/lib/config/tuning.ts`. The env schema lives in `src/lib/config.ts`. Types live in `src/lib/types/`.
 - **Assert what we do not control.** Zod parses every trust boundary: LLM responses, API inputs, and DB reads.
-- **Docs land with the feature.** Most `src/` areas carry a `CLAUDE.md`. Read it before editing there. Update it in the same commit as the change. A doc that names a retired symbol misleads every agent after you.
+- **Docs land with the feature.** Most `src/` areas carry an `AGENTS.md`, with a `CLAUDE.md` beside it that is the one line `@AGENTS.md`. Claude Code loads it when you read files in that area; other agents open it themselves. Read it before editing there. Update it in the same commit as the change. A doc that names a retired symbol misleads every agent after you.
 
 ## How we work
 
@@ -31,7 +31,8 @@ Ordered by weight. When two collide, the earlier one wins.
 - Commit through the hooks. A red hook means fix the root cause. CI re-runs every check anyway. `--no-verify`, `HUSKY=0`, and weakening a hook are off-limits.
 - Ollie merges to `main`. Agents work on a branch and stop at a green PR.
 - Tests run in three tiers. `*.test.ts` is unit-only, with no DB: `just test`. `*.integration.test.ts` boots a Postgres testcontainer: `just test-int`. `*.live.test.ts` calls real Cerebras and costs real tokens: `just smoke`, opt-in only.
-- Learner content and answer keys stay server-side. Telemetry records no LLM inputs or outputs. The client receives no plaintext answer key before the learner submits. Wave turns and scoping both hold this line. `src/lib/llm/CLAUDE.md` and `src/lib/course/CLAUDE.md` name the mechanisms.
+- Learner content and answer keys stay server-side. Telemetry records no LLM inputs or outputs. The client receives no plaintext answer key before the learner submits. Wave turns and scoping both hold this line. `src/lib/llm/AGENTS.md` and `src/lib/course/AGENTS.md` name the mechanisms.
+- Some commands need Ollie's credentials, such as an SSH push behind a 1Password prompt. When one is blocked, say what it does and ask Ollie to run it. In Claude Code, he runs it as `! <command>`.
 
 ## Great code here
 
